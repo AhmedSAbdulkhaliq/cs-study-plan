@@ -156,7 +156,10 @@
             html += '<h2>أسئلة امتحانات حقيقية</h2>' +
                 '<p class="meta">أسئلة من أوراق امتحانات فعلية، ومصدر كل سؤال مكتوب معاه.</p>';
             ex.forEach(function (q, i) {
-                var stem = inline(q.q).replace(/\n/g, '<br>');
+                var stem = String(q.q).split('\n').map(function (line) {
+                    var opts = line.split(/(?=\b[a-d]\.\s)/).filter(function (t) { return t.trim(); });
+                    return opts.map(function (t) { return inline(t.trim()); }).join('<br>');
+                }).join('<br>');
                 var ans = String(q.a).split('\n').map(function (line) {
                     return '<div dir="auto">' + inline(line) + '</div>';
                 }).join('');
