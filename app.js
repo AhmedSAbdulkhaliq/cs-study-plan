@@ -151,6 +151,19 @@
             });
         }
 
+        var ex = (typeof EXAM_QUESTIONS !== 'undefined') ? EXAM_QUESTIONS[lid] : null;
+        if (ex && ex.length) {
+            html += '<h2>أسئلة امتحانات حقيقية</h2>' +
+                '<p class="meta">أسئلة من أوراق امتحانات فعلية، ومصدر كل سؤال مكتوب معاه.</p>';
+            ex.forEach(function (q, i) {
+                html += '<div class="q">' + (i + 1) + '. ' + inline(q.q).replace(/\n/g, '<br>') + '</div>' +
+                    '<p class="meta">المصدر: ' + esc(q.src) +
+                    (q.mine ? ' · الإجابة بإعدادنا (مفيش مفتاح رسمي للورقة)' : ' · إجابة رسمية') + '</p>' +
+                    '<details><summary>شوف الإجابة</summary><div class="answer"><div>' +
+                    inline(q.a).replace(/\n/g, '<br>') + '</div></div></details>';
+            });
+        }
+
         if (l.practical) {
             html += '<h2>العملي</h2>' + l.practical.map(block).join('');
         }
