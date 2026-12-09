@@ -163,7 +163,8 @@
                 var ans = String(q.a).split('\n').map(function (line) {
                     return '<div dir="auto">' + inline(line) + '</div>';
                 }).join('');
-                html += '<div class="q exam-stem" dir="ltr" style="text-align:left;unicode-bidi:isolate">' +
+                var hasAr = /[\u0600-\u06FF]/.test(String(q.q));
+                html += '<div class="q exam-stem" dir="' + (hasAr ? 'auto' : 'ltr') + '" style="text-align:left">' +
                     '<span class="exam-num" dir="ltr">' + (i + 1) + '.</span> ' + stem + '</div>' +
                     '<p class="meta" dir="rtl" style="text-align:right">المصدر: ' + esc(q.src) +
                     (q.mine ? ' · الإجابة بإعدادنا (مفيش مفتاح رسمي للورقة)' : ' · إجابة رسمية') + '</p>' +
