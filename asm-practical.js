@@ -267,7 +267,6 @@
             { t: 'code', x: p.code }
         ];
         if (p.note) blocks.push({ t: 'note', tone: p.note.tone, title: p.note.title, x: p.note.x });
-        blocks.push({ t: 'note', tone: 'tip', title: 'المصدر', x: p.src });
 
         var prevId = i === 0 ? 'asm-run' : P[i - 1].id;
         var nextId = i === P.length - 1 ? undefined : P[i + 1].id;
@@ -275,7 +274,7 @@
             subject: 'assembly', chapter: 'prac', chapterName: 'عملي Assembly',
             title: p.title,
             sub: p.sub,
-            intro: p.what,
+            intro: 'برنامج في صفحة لوحده، والكود منقول من الملف زي ما هو. المصدر مكتوب تحت.',
             blocks: blocks,
             practical: [],
             questions: [{ q: p.q, a: p.a }],
