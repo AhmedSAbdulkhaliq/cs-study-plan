@@ -15,6 +15,8 @@
           a: 'الإجابة (من الورقة المحلولة): **d. All of them**. التلاتة (caption و td و tr) ممكن جواهم tags تانية زي p أو b أو img.' },
         { q: 'What is the correct HTML for creating a hyperlink?\na. <a>https://www.w3schools.com</a>   b. <a url="https://www.w3schools.com">s.com</a>   c. <a name="https://www.w3schools.com">s.com</a>   d. <a href="https://www.w3schools.com">s.com</a>',
           a: 'الإجابة (من الورقة المحلولة): **d. `<a href="...">`**. الـ href هو اللي بيحدد العنوان، مش url ولا name.' },
+        { q: 'Which is the correct HTML statement to define the red color of the paragraph text?\na. <p style="color: #FF0000;">   b. <p style="color": color: red;>   c. Both A and B   d. None of them',
+          a: 'الإجابة (من الورقة المحلولة): **c. Both A and B**. ملحوظة من عندنا: الاختيار b مطبوع بشكل غريب في الورقة (الـ style مكسور)، والورقة المحلولة علّمت c على السؤالين 13 و 18، فماشيين على إجابة الورقة.' },
         { q: 'Which is the correct HTML statement to display Hello world in a paragraph?\na. <p>Hello<sup>World</sup></p>   b. <p>Hello<sub>World</sub></p>   c. <p>Hello<sup>World</sup></p>   d. <p>Hello<above>World</above></p>',
           a: 'الإجابة (من الورقة المحلولة): **a**. الـ sup بيعرض النص مرتفع (superscript)، والـ sub منزّل، و above مش tag أصلاً. (الاختيارين a و c مطبوعين بنفس الشكل في الورقة، والصح هو اللي فيه sup.)' },
     ]);
@@ -29,6 +31,10 @@
     add('web-l3', [
         { q: 'How can we count the number of elements in an array?\na. sizeofArray()   b. None of them   c. length()   d. count()',
           a: 'الإجابة (من الورقة المحلولة): **d. count()**. في PHP الدالة `count($arr)` بترجع عدد عناصر المصفوفة؛ length() مش موجودة في PHP (موجودة في JavaScript).' },
+        { q: 'Which method is used for generating complex URL strings for dynamic web pages?\na. Post method   b. Get method   c. Session method   d. Cookies method',
+          a: 'الإجابة (من الورقة المحلولة): **b. Get method**. الـ GET بيحط البيانات في الـ URL نفسه (query string)، فبيتبني URL طويل بالمتغيرات. الـ POST بيبعتها في جسم الطلب فمش بتظهر في الـ URL.' },
+        { q: 'Which of the following are correct ways of creating an array?\n1) state[0] = "karnataka";   2) state[] = array("karnataka");   3) state[] = "karnataka";   a. 1 and 2   b. 1 and 3   c. 2 and 3   d. All of them',
+          a: 'الإجابة (من الورقة المحلولة): **d. All of them**. الطرق التلاتة كلها شغالة في PHP: بالفهرس الصريح، أو بـ array() مع الـ [] (وده بيحط المصفوفة جوه العنصر التالي)، أو بإضافة قيمة مباشرة بالـ [].' },
         { q: 'How to define a function in PHP?\na. functionName(parameters) {function body}   b. function {function body}   c. function functionName(parameters) { body }   d. data type Name(parameters) { body }',
           a: 'الإجابة (من الورقة المحلولة): **c. `function functionName(parameters) { body }`**. كلمة function الأول، وبعدها اسم الدالة، وبعدها الأقواس. PHP مش بتحتاج تحدد نوع الإرجاع.' },
         { q: 'Which is the right way of declaring a variable in PHP?\na. $3hello   b. $hello   c. $$_hello   d. $this',
