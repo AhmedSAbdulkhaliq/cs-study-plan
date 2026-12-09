@@ -156,11 +156,15 @@
             html += '<h2>أسئلة امتحانات حقيقية</h2>' +
                 '<p class="meta">أسئلة من أوراق امتحانات فعلية، ومصدر كل سؤال مكتوب معاه.</p>';
             ex.forEach(function (q, i) {
-                html += '<div class="q">' + (i + 1) + '. ' + inline(q.q).replace(/\n/g, '<br>') + '</div>' +
-                    '<p class="meta">المصدر: ' + esc(q.src) +
+                var stem = inline(q.q).replace(/\n/g, '<br>');
+                var ans = String(q.a).split('\n').map(function (line) {
+                    return '<div dir="auto">' + inline(line) + '</div>';
+                }).join('');
+                html += '<div class="q exam-stem" dir="ltr" style="text-align:left;unicode-bidi:isolate">' +
+                    '<span class="exam-num" dir="ltr">' + (i + 1) + '.</span> ' + stem + '</div>' +
+                    '<p class="meta" dir="rtl" style="text-align:right">المصدر: ' + esc(q.src) +
                     (q.mine ? ' · الإجابة بإعدادنا (مفيش مفتاح رسمي للورقة)' : ' · إجابة رسمية') + '</p>' +
-                    '<details><summary>شوف الإجابة</summary><div class="answer"><div>' +
-                    inline(q.a).replace(/\n/g, '<br>') + '</div></div></details>';
+                    '<details><summary>شوف الإجابة</summary><div class="answer" dir="rtl">' + ans + '</div></details>';
             });
         }
 
