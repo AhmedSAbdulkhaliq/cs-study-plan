@@ -11,7 +11,7 @@
         subject: 'database', chapter: 'sqlexam', chapterName: 'امتحن نفسك - امتحان العملي',
         title: 'تدريب ٣: استعلامات صعبة (SELECT)',
         sub: '١٨ سؤال · GROUP BY و HAVING و subquery',
-        intro: 'ده الجزء اللي بياخد أكبر عدد درجات في العملي. كل سؤال هنا بيلف حوالين فكرة واحدة، ولما تخلصهم هتعرف تحل أي شكل من أشكال "اعرض ... ". البيانات هي بيانات قاعدة practical من التدريب الأول، فالأرقام اللي في الأجوبة هي اللي هتشوفها على الشاشة.',
+        intro: 'ده الجزء اللي بياخد أكبر عدد درجات في العملي. كل سؤال هنا بيلف حوالين فكرة واحدة، ولما تخلصهم هتعرف تحل أي شكل من أشكال "اعرض ... ". البيانات هي بيانات قاعدة csdb_drill من التدريب الأول، فالأرقام اللي في الأجوبة هي اللي هتشوفها على الشاشة.',
         blocks: [
             { t: 'key', x: 'قبل ما تكتب أي حاجة، اسأل نفسك تلات أسئلة: من أنهي جدول؟ محتاج أجمع ولا لأ؟ وهل فيه شرط على المجموع نفسه (يبقى HAVING) ولا على الصف (يبقى WHERE)؟' }
         ],
@@ -35,7 +35,7 @@
             { q: 'اعرض نسبة مرتب كل موظف من إجمالي مرتبات الشركة كنسبة مئوية، بمنزلتين عشريتين.', a: 'subquery في SELECT بترجّع الإجمالي، والقسمة على مجموع كلي. خد بالك من القسمة على صفر: لو الجدول فاضي بتطلع NULL.', code: 'SELECT emp_name, salary,\n       ROUND(salary * 100.0 / (SELECT SUM(salary) FROM employees), 2) AS pct\nFROM employees\nORDER BY pct DESC;' },
             { q: 'السؤال الجامع: اعرض لكل قسم اسمه وعدد موظفينه ومتوسط مرتبه وأعلى مرتب فيه، بس للأقسام اللي متوسطها فوق ٧٠٠٠، مرتب تنازليًا بالمتوسط.', a: 'JOIN + GROUP BY + أربع دوال تجميع + HAVING + ORDER BY. ده شكل السؤال اللي بياخد ٤ درجات.', code: 'SELECT d.dept_name,\n       COUNT(e.emp_id) AS emp_count,\n       ROUND(AVG(e.salary), 2) AS avg_salary,\n       MAX(e.salary) AS max_salary\nFROM departments d\nJOIN employees e ON d.dept_id = e.dept_id\nGROUP BY d.dept_name\nHAVING AVG(e.salary) > 7000\nORDER BY avg_salary DESC;' }
         ],
-        sources: 'تدريب استعلامات من منهج عملي Database، على بيانات قاعدة practical. الأرقام مبنية على نفس بيانات التدريب الأول.',
+        sources: 'تدريب استعلامات من منهج عملي Database، على بيانات قاعدة csdb_drill. الأرقام مبنية على نفس بيانات التدريب الأول.',
         prev: 'db-exam-dml',
         next: 'db-exam-join'
     };
