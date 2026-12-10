@@ -20,7 +20,7 @@
             ] },
             { t: 'note', tone: 'info', title: 'طول الـ VARCHAR مش زينة', x: 'لو حددت `VARCHAR(20)` وحاولت تدخل نص ٢٥ حرف، MySQL بتقصه أو ترفض حسب الـ strict mode. خلي الطول مناسب من الأول.' },
             { t: 'h', x: '٢. أول CREATE TABLE' },
-            { t: 'code', x: "CREATE DATABASE IF NOT EXISTS college;\nUSE college;\n\nCREATE TABLE students (\n  student_id INT AUTO_INCREMENT PRIMARY KEY,\n  name       VARCHAR(50) NOT NULL,\n  email      VARCHAR(100) UNIQUE,\n  birth_date DATE,\n  gpa        DECIMAL(3,2) DEFAULT 0.00,\n  department VARCHAR(30)\n);" },
+            { t: 'code', x: "CREATE DATABASE IF NOT EXISTS csdb_basics;\nUSE csdb_basics;\n\nCREATE TABLE students (\n  student_id INT AUTO_INCREMENT PRIMARY KEY,\n  name       VARCHAR(50) NOT NULL,\n  email      VARCHAR(100) UNIQUE,\n  birth_date DATE,\n  gpa        DECIMAL(3,2) DEFAULT 0.00,\n  department VARCHAR(30)\n);" },
             { t: 'ul', items: [
                 '**AUTO_INCREMENT** معناها الرقم يزيد لوحده، وبتحتاج عمود مفتاح أساسي.',
                 '**PRIMARY KEY** جوه نفس السطر اختصار لـ `PRIMARY KEY (student_id)` في آخر الجدول.',
@@ -59,7 +59,7 @@
             { t: 'p', x: 'الـ PRIMARY KEY و UNIQUE بيعملوا index أوتوماتيك. أي عمود بتدور بيه كتير (زي الاسم أو التاريخ) يستاهل index، لكن كل index بيبطّأ الـ INSERT شوية، فمتزوّدش عن اللازم.' },
             { t: 'h', x: '٨. تتأكد إن كل حاجة اتظبطت' },
             { t: 'ul', items: [
-                '`SHOW DATABASES;` و `USE college;`',
+                '`SHOW DATABASES;` و `USE csdb_basics;`',
                 '`SHOW TABLES;` كل جداول الداتابيز',
                 '`DESCRIBE students;` الأعمدة وأنواعها والـ keys',
                 '`SHOW CREATE TABLE students;` الأمر اللي عمل الجدول بالظبط',
