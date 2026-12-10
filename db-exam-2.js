@@ -33,7 +33,7 @@
             { q: 'لو حاولت تضيف موظف بإيميل موجود بالفعل، إيه الخطأ؟ واكتب أمرين: واحد يتجاهل التكرار وواحد يحدّث البيانات.', a: 'الخطأ 1062 Duplicate entry. الحل: INSERT IGNORE أو ON DUPLICATE KEY UPDATE.', code: "INSERT IGNORE INTO employees (emp_name, email, salary)\nVALUES ('Ali Again', 'ali@co.com', 9999);\n\nINSERT INTO employees (emp_name, email, salary)\nVALUES ('Ali Again', 'ali@co.com', 13000)\nON DUPLICATE KEY UPDATE salary = 13000;" },
             { q: 'امسح الطالب رقم ١، وبعدين اعرض عدد صفوف enrollments للطالب ده.', a: 'القيد ON DELETE CASCADE على enrollments هيمسح تسجيلاته معاه، فالعدد هيبقى صفر.', code: "DELETE FROM students WHERE student_id = 1;\nSELECT COUNT(*) FROM enrollments WHERE student_id = 1;" }
         ],
-        sources: 'تدريب على DML و transactions من منهج عملي Database، على نفس بيانات التدريب الأول (قاعدة practical).',
+        sources: 'تدريب على DML و transactions من منهج عملي Database، على نفس بيانات التدريب الأول (قاعدة csdb_drill).',
         prev: 'db-exam-ddl',
         next: 'db-exam-query'
     };
