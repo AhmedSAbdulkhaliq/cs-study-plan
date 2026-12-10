@@ -33,7 +33,7 @@
             { q: 'اعرض اسم كل قسم ومجموع درجات طلبته، والدرجة المتوسطة، مرتب تنازليًا بالمجموع.', a: 'تلات جداول: departments → students → enrollments.', code: 'SELECT d.dept_name, SUM(en.grade) AS total_grades, ROUND(AVG(en.grade), 2) AS avg_grade\nFROM departments d\nJOIN students s ON d.dept_id = s.dept_id\nJOIN enrollments en ON s.student_id = en.student_id\nGROUP BY d.dept_name\nORDER BY total_grades DESC;' },
             { q: 'السؤال الجامع: اعرض كل قسم، وعدد موظفينه، وأعلى مرتب فيه، وعدد طلبته - كل الأقسام حتى الفاضية - مرتب تنازليًا بعدد الموظفين.', a: 'جمع بين LEFT JOIN و subquery في FROM عشان متضاعفش الصفوف، وIFNULL عشان الأقسام الفاضية.', code: 'SELECT d.dept_name,\n       COUNT(DISTINCT e.emp_id) AS emp_count,\n       IFNULL(MAX(e.salary), 0) AS max_salary,\n       IFNULL(st.students, 0) AS student_count\nFROM departments d\nLEFT JOIN employees e ON d.dept_id = e.dept_id\nLEFT JOIN (SELECT dept_id, COUNT(*) AS students FROM students GROUP BY dept_id) st\n  ON d.dept_id = st.dept_id\nGROUP BY d.dept_name, st.students\nORDER BY emp_count DESC;' }
         ],
-        sources: 'تدريب JOIN و subquery من منهج عملي Database، على بيانات قاعدة practical.',
+        sources: 'تدريب JOIN و subquery من منهج عملي Database، على بيانات قاعدة csdb_drill.',
         prev: 'db-exam-query',
         next: 'db-exam-mock'
     };
