@@ -164,9 +164,11 @@
                     return '<div dir="auto">' + inline(line) + '</div>';
                 }).join('');
                 var hasAr = /[\u0600-\u06FF]/.test(String(q.q));
+                var dTag = q.d === 'oracle' ? 'أوراكل' : q.d === 'mysql' ? 'MySQL' : q.d === 'both' ? 'أوراكل · SQL عادي' : '';
                 html += '<div class="q exam-stem" dir="' + (hasAr ? 'auto' : 'ltr') + '" style="text-align:left">' +
                     '<span class="exam-num" dir="ltr">' + (i + 1) + '.</span> ' + stem + '</div>' +
                     '<p class="meta" dir="rtl" style="text-align:right">المصدر: ' + esc(q.src) +
+                    (dTag ? ' · <span class="pill">' + dTag + '</span>' : '') +
                     (q.mine ? ' · الإجابة بإعدادنا (مفيش مفتاح رسمي للورقة)' : ' · إجابة رسمية') + '</p>' +
                     '<details><summary>شوف الإجابة</summary><div class="answer" dir="rtl">' + ans + '</div></details>';
             });
