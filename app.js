@@ -12,6 +12,42 @@
             .replace(/"/g, '&quot;');
     }
 
+    var LANG_KEY = 'cs-lang';
+    function currentLang() {
+        var v = null;
+        try { v = localStorage.getItem(LANG_KEY); } catch (e) {}
+        return (v === 'ar' || v === 'en' || v === 'both') ? v : 'both';
+    }
+    function applyLang(v) {
+        document.body.className = document.body.className.replace(/\blang-\w+\b/g, '').trim() + ' lang-' + v;
+        try { localStorage.setItem(LANG_KEY, v); } catch (e) {}
+        var btns = document.querySelectorAll('.langbtn');
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].className = 'langbtn' + (btns[i].getAttribute('data-lang') === v ? ' on' : '');
+        }
+    }
+    function isBilingual(l) {
+        var ok = !!(l.blocks && l.blocks.length);
+        if (ok) ok = l.blocks.every(function (b) { return b.t === 'code' || b.en || (b.enItems && b.enItems.length) || (b.t === 'table' && b.enHead && b.enRows); });
+        if (ok && l.questions && l.questions.length) ok = l.questions.every(function (q) { return !!q.qe; });
+        if (ok && l.practical && l.practical.length) ok = l.practical.every(function (b) { return b.t === 'code' || b.en || (b.enItems && b.enItems.length) || (b.t === 'table' && b.enHead && b.enRows); });
+        return ok;
+    }
+    function enBlock(b) {
+        switch (b.t) {
+            case 'h': return b.en ? '<h2>' + inline(b.en) + '</h2>' : '';
+            case 'p': return b.en ? '<p>' + inline(b.en) + '</p>' : '';
+            case 'ul': return (b.enItems && b.enItems.length) ? '<ul>' + b.enItems.map(function (i) { return '<li>' + inline(i) + '</li>'; }).join('') + '</ul>' : '';
+            case 'ol': return (b.enItems && b.enItems.length) ? '<ol>' + b.enItems.map(function (i) { return '<li>' + inline(i) + '</li>'; }).join('') + '</ol>' : '';
+            case 'key': return b.en ? '<div class="key">' + inline(b.en) + '</div>' : '';
+            case 'note': return b.en ? '<div class="note ' + (b.tone || '') + '">' +
+                (b.enTitle ? '<div class="note-title">' + esc(b.enTitle) + '</div>' : '') +
+                '<div>' + inline(b.en) + '</div></div>' : '';
+            case 'table': return (b.enHead && b.enRows) ? '<table><thead><tr>' + b.enHead.map(function (h) { return '<th>' + inline(h) + '</th>'; }).join('') +
+                '</tr></thead><tbody>' + b.enRows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '';
+            default: return '';
+        }
+    }
     function inline(s) {
         return esc(s)
             .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
@@ -139,15 +175,32 @@
             '<h1>' + esc(l.title) + '</h1>' +
             '<p class="meta">' + esc(l.sub || '') + '</p>' +
             (l.intro ? '<p class="lede">' + inline(l.intro) + '</p>' : '') +
-            l.blocks.map(block).join('');
+            (isBilingual(l)
+                ? '<div class="langbar"><span class="langlabel">الشرح:</span>' +
+                  '<button class="langbtn" data-lang="ar" onclick="window.__setLang(\'ar\')">عربي</button>' +
+                  '<button class="langbtn" data-lang="en" onclick="window.__setLang(\'en\')">English</button>' +
+                  '<button class="langbtn" data-lang="both" onclick="window.__setLang(\'both\')">الاتنين</button></div>'
+                : '<p class="meta"><span class="pill soon">الشرح عربي بس لحد دلوقتي</span></p>') +
+            (function () {
+                var bi = isBilingual(l);
+                return l.blocks.map(function (b) {
+                    if (b.t === 'code' || !bi) return block(b);
+                    var en = enBlock(b);
+                    return '<div class="blk"><div class="ar">' + block(b) + '</div>' +
+                        (en ? '<div class="en" dir="ltr">' + en + '</div>' : '') + '</div>';
+                }).join('');
+            })();
 
         if (l.questions && l.questions.length) {
             html += '<h2>أسئلة على الدرس</h2>';
             l.questions.forEach(function (q, i) {
-                html += '<div class="q">' + (i + 1) + '. ' + inline(q.q) + '</div>' +
+                html += '<div class="q arq">' + (i + 1) + '. ' + inline(q.q) + '</div>' +
+                    (q.qe ? '<div class="q en" dir="ltr" style="opacity:.85">' + (i + 1) + '. ' + inline(q.qe) + '</div>' : '') +
                     '<details><summary>شوف الإجابة</summary><div class="answer">' +
                     (q.code ? '<pre><code>' + esc(q.code) + '</code></pre>' : '') +
-                    '<div>' + inline(q.a) + '</div></div></details>';
+                    '<div class="ar">' + inline(q.a) + '</div>' +
+                    (q.ae ? '<div class="en" dir="ltr" style="opacity:.85">' + inline(q.ae) + '</div>' : '') +
+                    '</div></details>';
             });
         }
 
@@ -200,6 +253,8 @@
         renderHome();
     }
 
+    window.__setLang = function (v) { applyLang(v); };
+    applyLang(currentLang());
     window.addEventListener('hashchange', route);
     route();
 })();
