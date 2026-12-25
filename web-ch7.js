@@ -169,6 +169,7 @@
               qe: 'How do you get the auto_increment value right after an insert?',
               ae: 'After execute(), call `$pdo->lastInsertId()`, which returns the value the database generated for the new primary key.' }
         ],
+        introEn: "This chapter is the link between the HTML, CSS and PHP you have already done and the database: the user types into a form, the data goes to the server, PHP reads it, and PHP talks to MySQL. Everything here is examined in English, so the explanation runs in both languages together.",
         sources: 'سلايدات د. مصطفى الجندي — Web Programming, Chapter 07: Form Handling and Accessing MySQL.'
     };
 })();
