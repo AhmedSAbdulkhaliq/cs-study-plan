@@ -652,4 +652,22 @@
         ]
     });
 
+
+    var INTRO_EN = {
+        'os-ch1-l1': "The first lesson in Operating Systems. Dr Mostafa's slides follow the Silberschatz textbook, which is the same source the exam comes from. Here you learn where the OS sits in the big picture and what it actually does.",
+        'os-ch1-l2': "The OS does nothing on its own: it waits for hardware signals called interrupts. This lesson covers how the machine is organized, the interrupt, the storage hierarchy and virtualization.",
+        'os-ch2-l1': "The OS offers a set of services to users and programs, and programs request them through system calls. This lesson connects the theory to what you actually write in code.",
+        'os-ch3-l1': "A program is a file on disk; a process is a program running in memory. This lesson covers the parts of a process in memory, its five states, and the process control block the OS uses to manage it.",
+        'os-ch3-l2': "The CPU scheduler chooses a process from the ready queue, and the context switch saves one state and loads another at a cost. This lesson also covers the queues, the three kinds of scheduler, and process creation and termination.",
+        'os-ch3-l3': "Cooperating processes need to exchange data. This lesson compares shared memory with message passing, covers direct and indirect communication and buffering, then pipes, sockets and the producer-consumer problem.",
+        'os-ch4-l1': "A process owns the resources and a thread is what executes. This lesson covers what threads share and what they keep private, why they are useful, the user and kernel thread distinction, and the three multithreading models.",
+        'os-ch5-l1': "CPU scheduling decides which ready process runs next. This lesson covers the CPU-I/O burst cycle, preemption, the dispatcher, the five evaluation criteria and the standard algorithms: FCFS, SJF, SRTF, priority and round robin.",
+        'os-ch5-l2': "Worked scheduling problems of the kind that appear in the exam. The method is always the same: draw the Gantt chart, compute the waiting and turnaround time for each process, then the average.",
+        'os-lab-l1': "The command sheet for the practical, taken from the file 1-2.pdf in the اوامر العملي folder. Four labs and 66 commands, organized by the order you will be tested in.",
+        'os-lab-l2': "A full Unix and Linux command reference from the linux commandpdf.pdf sheet: 8 sections and 73 commands, each with an example you can type."
+    };
+    Object.keys(INTRO_EN).forEach(function (id) {
+        if (LESSONS[id]) LESSONS[id].introEn = INTRO_EN[id];
+    });
+
 })();
