@@ -177,6 +177,13 @@
             '<p class="meta">' + esc(l.sub || '') + '</p>' +
             (l.intro ? '<div class="blk"><div class="ar"><p class="lede">' + inline(l.intro) + '</p></div>' +
                 (l.introEn ? '<div class="en" dir="ltr"><p class="lede">' + inline(l.introEn) + '</p></div>' : '') + '</div>' : '') +
+            (l.terms && l.terms.length ? '<h2>المصطلحات · Key terms</h2>' +
+                '<table class="terms"><thead><tr><th>Term</th><th>English definition</th><th>المعنى بالعربي</th></tr></thead><tbody>' +
+                l.terms.map(function (t) {
+                    return '<tr><td dir="ltr"><strong>' + esc(t.t) + '</strong></td>' +
+                        '<td dir="ltr">' + inline(t.d) + '</td>' +
+                        '<td dir="rtl" class="ar-term">' + inline(t.ar) + '</td></tr>';
+                }).join('') + '</tbody></table>' : '') +
             (isBilingual(l)
                 ? '<div class="langbar"><span class="langlabel">الشرح:</span>' +
                   '<button class="langbtn" data-lang="ar" onclick="window.__setLang(\'ar\')">عربي</button>' +
