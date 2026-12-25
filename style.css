@@ -270,3 +270,14 @@ footer {
     padding: 12px;
     font-size: 15px;
 }
+
+/* --- bilingual explanations --- */
+.langbar { display: flex; gap: 6px; align-items: center; margin: 10px 0 16px; flex-wrap: wrap; }
+.langlabel { color: var(--text-dim); font-size: 14px; margin-inline-end: 4px; }
+.langbtn { font: inherit; font-size: 13px; padding: 4px 13px; border-radius: 999px; border: 1px solid #3a3a44; background: transparent; color: var(--text-dim); cursor: pointer; }
+.langbtn.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.blk { margin: 0 0 4px; }
+.blk .en { border-inline-start: 2px solid rgba(255,255,255,.10); padding-inline-start: 12px; margin: 2px 0 10px; }
+.blk .en h2 { font-size: 19px; }
+body.lang-ar .blk .en, body.lang-ar .q.en, body.lang-ar .answer .en { display: none; }
+body.lang-en .blk .ar, body.lang-en .q.arq, body.lang-en .answer > .ar { display: none; }
