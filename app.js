@@ -28,6 +28,7 @@
     }
     function isBilingual(l) {
         var ok = !!(l.blocks && l.blocks.length);
+        if (ok && l.intro) ok = !!l.introEn;
         if (ok) ok = l.blocks.every(function (b) { return b.t === 'code' || b.en || (b.enItems && b.enItems.length) || (b.t === 'table' && b.enHead && b.enRows); });
         if (ok && l.questions && l.questions.length) ok = l.questions.every(function (q) { return !!q.qe; });
         if (ok && l.practical && l.practical.length) ok = l.practical.every(function (b) { return b.t === 'code' || b.en || (b.enItems && b.enItems.length) || (b.t === 'table' && b.enHead && b.enRows); });
@@ -174,7 +175,8 @@
             '<a href="#/c/' + l.subject + '/' + l.chapter + '">' + esc(l.chapterName) + '</a></p>' +
             '<h1>' + esc(l.title) + '</h1>' +
             '<p class="meta">' + esc(l.sub || '') + '</p>' +
-            (l.intro ? '<p class="lede">' + inline(l.intro) + '</p>' : '') +
+            (l.intro ? '<div class="blk"><div class="ar"><p class="lede">' + inline(l.intro) + '</p></div>' +
+                (l.introEn ? '<div class="en" dir="ltr"><p class="lede">' + inline(l.introEn) + '</p></div>' : '') + '</div>' : '') +
             (isBilingual(l)
                 ? '<div class="langbar"><span class="langlabel">الشرح:</span>' +
                   '<button class="langbtn" data-lang="ar" onclick="window.__setLang(\'ar\')">عربي</button>' +
