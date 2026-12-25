@@ -281,3 +281,10 @@ footer {
 .blk .en h2 { font-size: 19px; }
 body.lang-ar .blk .en, body.lang-ar .q.en, body.lang-ar .answer .en { display: none; }
 body.lang-en .blk .ar, body.lang-en .q.arq, body.lang-en .answer > .ar { display: none; }
+
+/* --- key terms table --- */
+table.terms { width: 100%; border-collapse: collapse; margin: 10px 0 22px; font-size: 14.5px; }
+table.terms th { text-align: left; font-size: 13px; color: var(--text-dim); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid #333; }
+table.terms td { padding: 7px 8px; border-bottom: 1px solid #262630; vertical-align: top; line-height: 1.55; }
+table.terms td:first-child { white-space: nowrap; color: var(--accent); }
+table.terms td.ar-term { text-align: right; }
