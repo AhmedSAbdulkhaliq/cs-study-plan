@@ -2,7 +2,7 @@
    Answer key: the bank's own key is used for every item (keySrc below); items flagged in the answer text.
    Skipped: the 20 JavaScript items (no JavaScript lesson on the site) and 5 items already on the site. */
 (function () {
-    var S = 'بنك أسئلة MCQ — 9 محاضرات (رفع ٢٧ ديسمبر) · الإجابة من مفتاح البنك';
+    var S = 'بنك أسئلة MCQ — 9 محاضرات (رفع ٢٧ ديسمبر)';
     function add(lid, arr) {
         arr.forEach(function (e) { e.src = S; e.keySrc = 'الإجابة من مفتاح البنك'; });
         EXAM_QUESTIONS[lid] = (EXAM_QUESTIONS[lid] || []).concat(arr);
