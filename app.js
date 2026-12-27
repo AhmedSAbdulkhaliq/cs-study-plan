@@ -228,7 +228,7 @@
                     '<span class="exam-num" dir="ltr">' + (i + 1) + '.</span> ' + stem + '</div>' +
                     '<p class="meta" dir="rtl" style="text-align:right">المصدر: ' + esc(q.src) +
                     (dTag ? ' · <span class="pill">' + dTag + '</span>' : '') +
-                    (q.mine ? ' · الإجابة بإعدادنا (مفيش مفتاح رسمي للورقة)' : ' · إجابة رسمية') + '</p>' +
+                    (q.keySrc ? ' · ' + esc(q.keySrc) : (q.mine ? ' · الإجابة بإعدادنا (مفيش مفتاح رسمي للورقة)' : ' · إجابة رسمية')) + '</p>' +
                     '<details><summary>شوف الإجابة</summary><div class="answer" dir="rtl">' + ans + '</div></details>';
             });
         }
