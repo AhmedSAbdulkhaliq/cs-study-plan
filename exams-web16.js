@@ -1,0 +1,161 @@
+/* MCQ bank: the 90-question "All 9 Lectures" upload, placed under the Web lesson each item belongs to.
+   Answer key: the bank's own key is used for every item (keySrc below); items flagged in the answer text.
+   Skipped: the 20 JavaScript items (no JavaScript lesson on the site) and 5 items already on the site. */
+(function () {
+    var S = 'بنك أسئلة MCQ — 9 محاضرات (رفع ٢٧ ديسمبر) · الإجابة من مفتاح البنك';
+    function add(lid, arr) {
+        arr.forEach(function (e) { e.src = S; e.keySrc = 'الإجابة من مفتاح البنك'; });
+        EXAM_QUESTIONS[lid] = (EXAM_QUESTIONS[lid] || []).concat(arr);
+    }
+
+    add('web-l1', [
+        { q: 'Q1. What does HTML stand for?   a. Hyper Text Markup Language   b. High Tech Modern Language   c. Home Tool Markup Language   d. Hyperlinks and Text Markup Language',
+          a: 'الإجابة: A) Hyper Text Markup Language — HTML اختصار **Hyper Text Markup Language**، يعني لغة توصيف النصوص التشعبية، وهي لغة بناء صفحات الويب.' },
+        { q: 'Q2. Which HTML tag is used to define the root element of an HTML page?   a. <body>   b. <html>   c. <head>   d. <document>',
+          a: 'الإجابة: B) <html> — العنصر الجذري اللي بيحتوي كل الصفحة هو `<html>`، وجواه `<head>` و `<body>`.' },
+        { q: 'Q3. What does the <!DOCTYPE html> declaration define?   a. HTML version 4   b. HTML5 document   c. XHTML document   d. XML document',
+          a: 'الإجابة: B) HTML5 document — `<!DOCTYPE html>` بتقول للمتصفح إن المستند ده HTML5، وبتتكتب أول سطر قبل `<html>`.' },
+        { q: 'Q5. Which heading tag defines the MOST important heading?   a. <h6>   b. <h1>   c. <heading>   d. <head>',
+          a: 'الإجابة: B) <h1> — `<h1>` هو أهم عنوان وأكبر حجم، والعناوين بتترتب من h1 لأصغر واحد h6.' },
+        { q: 'Q6. What is the correct HTML element for inserting a line break?   a. <break>   b. <lb>   c. <br>   d. <newline>',
+          a: 'الإجابة: C) <br> — كسر السطر بيتعمل بـ `<br>`، وهو عنصر فاضي مش محتاج تاج قفل.' },
+        { q: 'Q7. Which HTML element is used to display preformatted text?   a. <pre>   b. <format>   c. <text>   d. <code>',
+          a: 'الإجابة: A) <pre> — `<pre>` بيعرض النص بشكل مسبق التنسيق، يعني بيحافظ على المسافات وكسور الأسطر زي ما كتبتها.' },
+        { q: 'Q8. What is the correct syntax for an HTML tag?   a. {tagname}content{/tagname}   b. <tagname>content</tagname>   c. [tagname]content[/tagname]   d. (tagname)content(/tagname)',
+          a: 'الإجابة: B) <tagname>content</tagname> — شكل التاج هو `<tagname>content</tagname>`: تاج فتح، محتوى، وتاج قفل.' },
+        { q: 'Q9. Which attribute is used to specify the language of the document?   a. language   b. locale   c. lang   d. xml:lang',
+          a: 'الإجابة: C) lang — خاصية `lang` على تاج `<html>` بتحدد لغة المستند، زي `lang="ar"`.' },
+        { q: 'Q10. What is the purpose of the <hr> tag?   a. Create a horizontal rule/line   b. Create a header   c. Create a hyperlink reference   d. Create a highlighted region',
+          a: 'الإجابة: A) Create a horizontal rule/line — `<hr>` بترسم خط أفقي بيفصل بين الأقسام، وهو عنصر فاضي.' },
+        { q: 'Q11. What is the correct syntax for the style attribute?   a. style=\'property=value\'   b. style=\'property:value;\'   c. style=\'property-value\'   d. style=\'property|value\'',
+          a: 'الإجابة: B) style=\'property:value;\' — شكل خاصية الـ style هو `style="property:value;"`، وبنجمع أكتر من خاصية بفاصلة منقوطة.' },
+        { q: 'Q13. Which HTML element makes text bold WITHOUT extra importance?   a. <strong>   b. <b>   c. <bold>   d. <em>',
+          a: 'الإجابة: B) <b> — `<b>` بيعمل النص عريض من غير ما يدّي أهمية إضافية، أما `<strong>` فبيعني إن المحتوى مهم.' },
+        { q: 'Q14. Which element is used for emphasized text?   a. <i>   b. <italic>   c. <em>   d. <emphasis>',
+          a: 'الإجابة: C) <em> — `<em>` بتعمل توكيد على النص وبتظهره مائل، وبتقراها قارئات الشاشة بتوكيد.' },
+        { q: 'Q15. What does the <mark> element do?   a. Creates a bookmark   b. Highlights/marks text   c. Makes text bold   d. Adds a marker',
+          a: 'الإجابة: B) Highlights/marks text — `<mark>` بتظلل النص بخلفية صفراء، زي قلم الهايلايتر.' },
+        { q: 'Q16. Which element creates subscript text?   a. <subscript>   b. <down>   c. <sub>   d. <lower>',
+          a: 'الإجابة: C) <sub> — `<sub>` بيعرض النص منخفض (subscript)، زي H<sub>2</sub>O.' },
+        { q: 'Q17. Which element creates superscript text?   a. <super>   b. <sup>   c. <upper>   d. <high>',
+          a: 'الإجابة: B) <sup> — `<sup>` بيعرض النص مرتفع (superscript)، زي x<sup>2</sup>.' },
+        { q: 'Q30. What does the colspan attribute do?   a. Spans multiple rows   b. Spans multiple columns   c. Adds column spacing   d. Collapses columns',
+          a: 'الإجابة: B) Spans multiple columns — خاصية `colspan` بتخلي الخلية تمتد على أكتر من عمود، و`rowspan` على أكتر من صف.' },
+        { q: 'Q32. Which tag creates an ordered list?   a. <ul>   b. <ol>   c. <list>   d. <order>',
+          a: 'الإجابة: B) <ol> — القائمة المرتبة `<ol>` بتظهر أرقام أو حروف، والقائمة غير المرتبة `<ul>` بتظهر نقط.' },
+        { q: 'Q34. Which is a block-level element?   a. <span>   b. <a>   c. <div>   d. <img>',
+          a: 'الإجابة: C) <div> — `<div>` عنصر **block**، بياخد سطر لوحده وبياخد العرض المتاح كله.' },
+        { q: 'Q35. Which is an inline element?   a. <div>   b. <p>   c. <span>   d. <h1>',
+          a: 'الإجابة: C) <span> — `<span>` عنصر **inline**، بياخد عرض محتواه بس وبيقف جنب اللي بعده.' },
+        { q: 'Q36. What does the <iframe> tag do?   a. Creates a frame border   b. Embeds another webpage   c. Creates an image frame   d. Defines an inline frame',
+          a: 'الإجابة: B) Embeds another webpage — `<iframe>` بيدرج صفحة ويب تانية جوه الصفحة الحالية.' },
+        { q: 'Q37. What is the purpose of the <div> element?   a. Divide text   b. Container for other elements   c. Create divisions   d. Define dividers',
+          a: 'الإجابة: B) Container for other elements — `<div>` حاوية (container) بتجمع عناصر مع بعض وتنظم تخطيط الصفحة.' },
+        { q: 'Q38. Which attribute sets the type of ordered list?   a. style   b. list-type   c. type   d. order',
+          a: 'الإجابة: C) type — خاصية `type` في `<ol>` بتحدد شكل الترقيم: 1 أو A أو a أو I أو i.' },
+        { q: 'Q39. Which value for type creates uppercase Roman numerals?   a. type=\'I\'   b. type=\'R\'   c. type=\'roman\'   d. type=\'1\'',
+          a: 'الإجابة: A) type=\'I\' — `type="I"` بيدي أرقام رومانية **كبيرة**، و`type="i"` بيديها صغيرة.' },
+        { q: 'Q40. Block elements take up how much width?   a. Only necessary width   b. Full available width   c. Half width   d. Fixed 100px',
+          a: 'الإجابة: B) Full available width — عنصر الـ block بياخد العرض الكامل المتاح، حتى لو محتواه أصغر.' },
+    ]);
+
+    add('web-l2', [
+        { q: 'Q12. Which CSS property is used to change the text color?   a. text-color   b. font-color   c. color   d. text-style',
+          a: 'الإجابة: C) color — خاصية `color` هي اللي بتغير لون النص، أما `background-color` فلون الخلفية.' },
+        { q: 'Q18. What does RGB stand for in color values?   a. Red Green Blue   b. Really Good Background   c. Red Gray Black   d. Random Generated Background',
+          a: 'الإجابة: A) Red Green Blue — RGB اختصار **Red Green Blue**، وكل لون بيتكوّن بخلط التلاتة بنسب من ٠ لـ ٢٥٥.' },
+        { q: 'Q19. What is the RGB value for pure red?   a. rgb(0, 255, 0)   b. rgb(255, 0, 0)   c. rgb(0, 0, 255)   d. rgb(255, 255, 255)',
+          a: 'الإجابة: B) rgb(255, 0, 0) — الأحمر الصافي هو `rgb(255, 0, 0)`، يعني أحمر كامل وأخضر وأزرق صفر.' },
+        { q: 'Q20. What is the hexadecimal color code for white?   a. #000000   b. #FFFFFF   c. #FF0000   d. #00FF00',
+          a: 'الإجابة: B) #FFFFFF — الأبيض في الـ hexadecimal هو `#FFFFFF`، لأن كل قناة فيها أعلى قيمة FF.' },
+        { q: 'Q21. What does CSS stand for?   a. Cascading Style Sheets   b. Computer Style Sheets   c. Creative Style System   d. Colorful Style Sheets',
+          a: 'الإجابة: A) Cascading Style Sheets — CSS اختصار **Cascading Style Sheets**، ووظيفتها تنسيق شكل الصفحة.' },
+        { q: 'Q22. Where should internal CSS be placed in HTML?   a. In <body>   b. In <head> inside <style> tags   c. In <footer>   d. In external file',
+          a: 'الإجابة: B) In <head> inside <style> tags — الـ CSS الداخلي بيتحط في `<head>` جوه تاج `<style>`.' },
+        { q: 'Q23. How do you link an external CSS file?   a. <css src=\'style.css\'>   b. <link rel=\'stylesheet\' href=\'style.css\'>   c. <style src=\'style.css\'>   d. <stylesheet>style.css</stylesheet>',
+          a: 'الإجابة: B) <link rel=\'stylesheet\' href=\'style.css\'> — ربط ملف CSS خارجي بيكون بـ `<link rel="stylesheet" href="style.css">` جوه الـ head.' },
+        { q: 'Q24. Which CSS selector is used for IDs?   a. .   b. #   c. *   d. @',
+          a: 'الإجابة: B) # — الـ ID selector بيتكتب بعلامة `#`، زي `#header`.' },
+        { q: 'Q25. Which CSS selector is used for classes?   a. #   b. .   c. *   d. @',
+          a: 'الإجابة: B) . — الـ class selector بيتكتب بنقطة `.`، زي `.card`.' },
+        { q: 'Q26. What is the correct CSS property for text alignment?   a. align   b. text-align   c. alignment   d. text-position',
+          a: 'الإجابة: B) text-align — محاذاة النص بتتعمل بخاصية `text-align` وقيمها left و right و center و justify.' },
+        { q: 'Q27. Which property adds space INSIDE the border?   a. margin   b. spacing   c. padding   d. border-space',
+          a: 'الإجابة: C) padding — المسافة **جوه** الحدود اسمها `padding`، وهي بين المحتوى والـ border.' },
+        { q: 'Q28. Which property adds space OUTSIDE the border?   a. margin   b. padding   c. spacing   d. border-space',
+          a: 'الإجابة: A) margin — المسافة **بره** الحدود اسمها `margin`، وهي بين العنصر والعناصر اللي حواليه.' },
+    ]);
+
+    add('web-l8', [
+        { q: 'Q41. Which attribute specifies where to send form data?   a. method   b. action   c. send   d. target',
+          a: 'الإجابة: B) action — خاصية `action` بتحدد الصفحة اللي البيانات هتتبعت لها، و`method` بتحدد GET أو POST.' },
+        { q: 'Q42. Which method shows data in URL?   a. POST   b. GET   c. SEND   d. PUT',
+          a: 'الإجابة: B) GET — الـ GET بيبعت البيانات في الـ URL على شكل name=value، فبتظهر للكل.' },
+        { q: 'Q43. Which method is more secure for sensitive data?   a. GET   b. POST   c. SEND   d. Both are equal',
+          a: 'الإجابة: B) POST — الـ POST بيبعت البيانات في جسم الطلب فمش ظاهرة في الـ URL، فهو أأمن للبيانات الحساسة زي الباسورد.' },
+        { q: 'Q44. What happens if the name attribute is omitted from an input?   a. Nothing, it still works   b. The data will NOT be submitted   c. It causes an error   d. The form won\'t load',
+          a: 'الإجابة: B) The data will NOT be submitted — لو حقل من غير `name`، بياناته مش هتتبعت أصلاً للسيرفر، لأن الـ name هو المفتاح اللي بيتبعت.' },
+        { q: 'Q45. Which element creates a dropdown list?   a. <dropdown>   b. <list>   c. <select>   d. <options>',
+          a: 'الإجابة: C) <select> — القائمة المنسدلة بتتعمل بـ `<select>` وجواها `<option>` لكل اختيار.' },
+        { q: 'Q46. Which element creates a multi-line text input?   a. <input type=\'text\'>   b. <textarea>   c. <textbox>   d. <multiline>',
+          a: 'الإجابة: B) <textarea> — النص متعدد الأسطر بيتعمل بـ `<textarea>`، مش `<input>`.' },
+        { q: 'Q47. Which element groups related form data?   a. <group>   b. <fieldset>   c. <formgroup>   d. <section>',
+          a: 'الإجابة: B) <fieldset> — `<fieldset>` بيجمع عناصر الفورم المرتبطة ببعض في إطار واحد.' },
+        { q: 'Q48. What does the <legend> element do?   a. Creates a form legend   b. Defines caption for <fieldset>   c. Adds a footer   d. Creates a title',
+          a: 'الإجابة: B) Defines caption for <fieldset> — `<legend>` بيكتب عنوان أو كابشن للـ `<fieldset>` اللي جواه.' },
+        { q: 'Q49. Which input type allows only ONE selection from multiple options?   a. checkbox   b. radio   c. select   d. option',
+          a: 'الإجابة: B) radio — الـ `radio` بيسمح باختيار واحد بس من مجموعة، وكل أزرار المجموعة لازم يكون ليها نفس الـ name.' },
+        { q: 'Q50. Which input type allows MULTIPLE selections?   a. radio   b. select   c. checkbox   d. option',
+          a: 'الإجابة: C) checkbox — الـ `checkbox` بيسمح باختيار أكتر من عنصر. ملاحظة صغيرة: `<select multiple>` كمان بيسمح باختيار أكتر من قيمة، فالسؤال بيقصد نوع الـ input.' },
+        { q: 'Q84. How do you access form data sent via POST?   a. $_GET   b. $_POST   c. $_FORM   d. $_DATA',
+          a: 'الإجابة: B) $_POST — بيانات الفورم المرسلة بـ POST بتتقرأ من `$_POST`، والمرسلة بـ GET من `$_GET`.' },
+        { q: 'Q90. Why should you use Prepared Statements?   a. Faster execution   b. Prevent SQL Injection   c. Better syntax   d. Easier to write',
+          a: 'الإجابة: B) Prevent SQL Injection — الـ prepared statements بتمنع **SQL injection** لأن القيم بتتبعت كـ parameters مش كجزء من نص الـ SQL.' },
+    ]);
+
+    add('web-l3', [
+        { q: 'Q71. What does PHP stand for?   a. Personal Home Page   b. PHP: Hypertext Preprocessor   c. Private Home Page   d. Public HTML Pages',
+          a: 'الإجابة: B) PHP: Hypertext Preprocessor — PHP اختصار **PHP: Hypertext Preprocessor**، وهو اختصار تكراري شهير.' },
+        { q: 'Q72. Where is PHP code executed?   a. Client browser   b. Server   c. Database   d. Local machine',
+          a: 'الإجابة: B) Server — كود PHP بيتنفذ على **السيرفر**، والمتصفح بيستلم HTML جاهز بس.' },
+        { q: 'Q73. What is the correct file extension for PHP?   a. .html   b. .php   c. .xml   d. .ph',
+          a: 'الإجابة: B) .php — امتداد ملفات PHP هو `.php`.' },
+        { q: 'Q74. How do you start a PHP code block?   a. <php>   b. <?php   c. <script>   d. {php}',
+          a: 'الإجابة: B) <?php — كود PHP بيبدأ بـ `<?php` وينتهي بـ `?>`.' },
+        { q: 'Q75. All PHP variables start with which symbol?   a. #   b. $   c. @   d. &',
+          a: 'الإجابة: B) $ — كل متغير في PHP بيبدأ بعلامة `$`، زي `$name`.' },
+        { q: 'Q76. How do you print text in PHP?   a. print(\'text\')   b. echo \'text\'   c. Both A and B   d. console.log(\'text\')',
+          a: 'الإجابة: C) Both A and B — ينفع تطبع بـ `echo` أو بـ `print`، والاتنين بيطبعوا نص للمخرجات، فالإجابة الصحيحة إن الاتنين صح.' },
+        { q: 'Q77. How do you concatenate strings in PHP?   a. +   b. .   c. &   d. ,',
+          a: 'الإجابة: B) . — دمج النصوص في PHP بيتم بنقطة `.`، زي `"Hello" . $name`.' },
+        { q: 'Q78. PHP comments start with:   a. //   b. #   c. /* */   d. All of the above',
+          a: 'الإجابة: D) All of the above — التعليقات في PHP بتنفع بثلاث طرق: `//` و `#` للتعليق سطر واحد، و `/* */` للتعليق المتعدد.' },
+        { q: 'Q85. Which function validates an email address?   a. validate_email()   b. filter_var() with FILTER_VALIDATE_EMAIL   c. check_email()   d. is_email()',
+          a: 'الإجابة: B) filter_var() with FILTER_VALIDATE_EMAIL — التحقق من الإيميل بيتم بـ `filter_var($email, FILTER_VALIDATE_EMAIL)`.' },
+        { q: 'Q88. What does try-catch do?   a. Tests code   b. Handles errors/exceptions   c. Catches fish   d. Tries to run code',
+          a: 'الإجابة: B) Handles errors/exceptions — `try-catch` بيستخدم لمعالجة الأخطاء والاستثناءات، فالكود اللي ممكن يفشل بيتحط في try والعلاج في catch.' },
+    ]);
+
+    add('web-l5', [
+        { q: 'Q80. Which function converts string to uppercase?   a. upper()   b. uppercase()   c. strtoupper()   d. toUpper()',
+          a: 'الإجابة: C) strtoupper() — تحويل النص لحروف كبيرة بيتم بـ `strtoupper()`، وللصغيرة بـ `strtolower()`.' },
+        { q: 'Q81. How do you create an array in PHP?   a. array()   b. []   c. Both A and B   d. {}',
+          a: 'الإجابة: C) Both A and B — المصفوفة بتتعمل بـ `array(...)` أو بالشكل المختصر `[...]`، والاتنين صح في PHP الحديثة.' },
+        { q: 'Q82. What function returns the number of elements in an array?   a. length()   b. size()   c. count()   d. num()',
+          a: 'الإجابة: C) count() — عدد عناصر المصفوفة بيجي من `count()`.' },
+        { q: 'Q86. What does strtotime() do?   a. Converts time to string   b. Converts string to timestamp   c. Gets current time   d. Formats time',
+          a: 'الإجابة: B) Converts string to timestamp — `strtotime()` بتحول نص تاريخ لـ timestamp (عدد الثواني من ١ يناير ١٩٧٠).' },
+        { q: 'Q87. Which function opens a file?   a. open()   b. fopen()   c. file_open()   d. openfile()',
+          a: 'الإجابة: B) fopen() — فتح ملف بيتم بـ `fopen()`، وبعدها `fgets()` للقراءة و `fclose()` للقفل.' },
+    ]);
+
+    add('web-l4', [
+        { q: 'Q83. Which loop is specifically designed for arrays?   a. for   b. while   c. foreach   d. do-while',
+          a: 'الإجابة: C) foreach — الـ `foreach` هو اللوب المصمم مخصوص للمصفوفات، بيمشي على كل عنصر من غير ما تحتاج index.' },
+    ]);
+
+    add('web-l7', [
+        { q: 'Q89. Which class is used for MySQL connection?   a. MySQL   b. mysqli   c. Database   d. Connection',
+          a: 'الإجابة: B) mysqli — الإجابة في البنك هي `mysqli`، وهي فعلاً كلاس للاتصال بـ MySQL. ⚠️ بس خد بالك: الفصل اللي عندك بيتكلم عن **PDO**، فلو الدكتور سأل عن اللي اتشرح، الإجابة PDO. الاتنين صح كأدوات، والمقصود هنا الاسم اللي البنك اختاره.' },
+    ]);
+})();
