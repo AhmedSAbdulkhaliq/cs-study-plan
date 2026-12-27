@@ -184,12 +184,9 @@
                         '<td dir="ltr">' + inline(t.d) + '</td>' +
                         '<td dir="rtl" class="ar-term">' + inline(t.ar) + '</td></tr>';
                 }).join('') + '</tbody></table>' : '') +
-            (isBilingual(l)
-                ? '<div class="langbar"><span class="langlabel">الشرح:</span>' +
-                  '<button class="langbtn" data-lang="ar" onclick="window.__setLang(\'ar\')">عربي</button>' +
-                  '<button class="langbtn" data-lang="en" onclick="window.__setLang(\'en\')">English</button>' +
-                  '<button class="langbtn" data-lang="both" onclick="window.__setLang(\'both\')">الاتنين</button></div>'
-                : '<p class="meta"><span class="pill soon">الشرح عربي بس لحد دلوقتي</span></p>') +
+            ((l.questions && l.questions.length)
+                ? '<p class="meta"><a href="javascript:void(0)" onclick="var q=document.getElementById(\'lesson-questions\'); if(q){q.scrollIntoView({behavior:\'smooth\',block:\'start\'});}">انتقل للأسئلة ↓ (' + l.questions.length + ')</a></p>'
+                : '') +
             (function () {
                 var bi = isBilingual(l);
                 return l.blocks.map(function (b) {
@@ -201,14 +198,14 @@
             })();
 
         if (l.questions && l.questions.length) {
-            html += '<h2>أسئلة على الدرس</h2>';
+            html += '<h2 id="lesson-questions">أسئلة على الدرس</h2>';
             l.questions.forEach(function (q, i) {
-                html += '<div class="q arq">' + (i + 1) + '. ' + inline(q.q) + '</div>' +
-                    (q.qe ? '<div class="q en" dir="ltr" style="opacity:.85">' + (i + 1) + '. ' + inline(q.qe) + '</div>' : '') +
+                html += '<div class="q qa" dir="auto">' + (i + 1) + '. ' + inline(q.q) + '</div>' +
+                    (q.qe ? '<div class="q qe" dir="ltr">' + (i + 1) + '. ' + inline(q.qe) + '</div>' : '') +
                     '<details><summary>شوف الإجابة</summary><div class="answer">' +
                     (q.code ? '<pre><code>' + esc(q.code) + '</code></pre>' : '') +
                     '<div class="ar">' + inline(q.a) + '</div>' +
-                    (q.ae ? '<div class="en" dir="ltr" style="opacity:.85">' + inline(q.ae) + '</div>' : '') +
+                    (q.ae ? '<div class="en qe" dir="ltr">' + inline(q.ae) + '</div>' : '') +
                     '</div></details>';
             });
         }
@@ -263,7 +260,7 @@
     }
 
     window.__setLang = function (v) { applyLang(v); };
-    applyLang(currentLang());
+    applyLang('ar');
     window.addEventListener('hashchange', route);
     route();
 })();
