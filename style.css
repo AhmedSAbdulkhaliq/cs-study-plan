@@ -279,8 +279,8 @@ footer {
 .blk { margin: 0 0 4px; }
 .blk .en { border-inline-start: 2px solid rgba(255,255,255,.10); padding-inline-start: 12px; margin: 2px 0 10px; }
 .blk .en h2 { font-size: 19px; }
-body.lang-ar .blk .en, body.lang-ar .q.en, body.lang-ar .answer .en { display: none; }
-body.lang-en .blk .ar, body.lang-en .q.arq, body.lang-en .answer > .ar { display: none; }
+body.lang-ar .blk .en { display: none; }
+body.lang-en .blk .ar { display: none; }
 
 /* --- key terms table --- */
 table.terms { width: 100%; border-collapse: collapse; margin: 10px 0 22px; font-size: 14.5px; }
@@ -288,3 +288,8 @@ table.terms th { text-align: left; font-size: 13px; color: var(--text-dim); font
 table.terms td { padding: 7px 8px; border-bottom: 1px solid #262630; vertical-align: top; line-height: 1.55; }
 table.terms td:first-child { white-space: nowrap; color: var(--accent); }
 table.terms td.ar-term { text-align: right; }
+
+/* question languages: both always visible, English in a lighter tone */
+.q.qa { font-weight: 600; }
+.q.qe { color: var(--text-dim); font-weight: 400; margin-top: 2px; }
+.answer .en.qe { color: var(--text-dim); margin-top: 8px; padding-top: 8px; border-top: 1px dashed #2f2f3a; }
